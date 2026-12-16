@@ -13,6 +13,7 @@ reference:
     contents:
       - fairness_metrics
       - intersectional_fairness
+      - calibration_metrics
 
   - title: "Visualization"
     desc: "Plot calibration curves, ROC curves, and fairness disparities."
@@ -27,7 +28,7 @@ reference:
       - threshold_optimize
 
   - title: "Reporting"
-    desc: "Generate audit reports."
+    desc: "Flag the ratios to the reference group outside [0.8, 1.25]."
     contents:
       - fairness_report
 

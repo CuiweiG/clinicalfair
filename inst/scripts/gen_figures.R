@@ -31,7 +31,10 @@ pa <- ggplot(cmp, aes(x = value, y = group, fill = group)) +
     geom_col(alpha = 0.8, width = 0.55) +
     geom_text(aes(label = sprintf("%.2f", value)),
               hjust = -0.1, size = 2.2) +
-    facet_grid(metric ~ stage, scales = "free_x") +
+    facet_grid(metric ~ stage, scales = "free_x",
+               labeller = labeller(metric = c(
+                   fpr = "FPR", selection_rate = "Selection\nrate",
+                   tpr = "TPR"))) +
     scale_fill_manual(values = pal) +
     scale_x_continuous(expand = expansion(mult = c(0, 0.3))) +
     labs(x = NULL, y = NULL, fill = NULL,
@@ -39,6 +42,7 @@ pa <- ggplot(cmp, aes(x = value, y = group, fill = group)) +
     theme_classic(base_size = 8, base_family = "sans") +
     theme(legend.position = "bottom",
           strip.text = element_text(face = "bold", size = 7),
+          strip.text.y = element_text(angle = 0),
           panel.grid = element_blank())
 
 ## ============================================================
@@ -49,7 +53,7 @@ for (grp in fd$groups) {
     idx <- fd$protected == grp
     pred <- fd$predictions[idx]
     lab <- fd$labels[idx]
-    thresholds <- sort(unique(c(0, pred, 1)))
+    thresholds <- c(Inf, sort(unique(pred), decreasing = TRUE))
     for (th in thresholds) {
         cls <- as.integer(pred >= th)
         tp <- sum(cls == 1 & lab == 1)
@@ -66,7 +70,7 @@ for (grp in fd$groups) {
 roc_df <- do.call(rbind, roc_rows)
 
 pb <- ggplot(roc_df, aes(x = fpr, y = tpr, color = group)) +
-    geom_line(linewidth = 0.7) +
+    geom_path(linewidth = 0.7) +
     geom_abline(linetype = "dashed", color = "#999999",
                 linewidth = 0.3) +
     scale_color_manual(values = pal) +
