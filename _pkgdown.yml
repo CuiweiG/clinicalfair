@@ -1,6 +1,9 @@
 url: https://cuiweig.github.io/clinicalfair/
 template:
   bootstrap: 5
+  light-switch: true
+  bslib:
+    primary: "#157F73"
 
 reference:
   - title: "Data Preparation"
@@ -20,7 +23,7 @@ reference:
     contents:
       - plot_calibration
       - plot_roc
-      - autoplot
+      - autoplot.fairness_metrics
 
   - title: "Mitigation"
     desc: "Threshold-based fairness mitigation."
@@ -32,6 +35,12 @@ reference:
     contents:
       - fairness_report
 
-  - title: "Other"
+  - title: "Data"
+    desc: "Simulated data for the examples."
     contents:
-      - matches(".")
+      - compas_sim
+
+  - title: "Package"
+    contents:
+      - clinicalfair-package
+      - reexports

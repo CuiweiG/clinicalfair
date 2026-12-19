@@ -1,19 +1,46 @@
-<div align="center">
+# clinicalfair <img src="man/figures/logo.png" align="right" height="139" alt="" />
 
-# clinicalfair
-
-*Algorithmic Fairness Assessment for Clinical Prediction Models*
-
+<!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/clinicalfair)](https://CRAN.R-project.org/package=clinicalfair)
 [![CRAN checks](https://badges.cranchecks.info/worst/clinicalfair.svg)](https://cran.r-project.org/web/checks/check_results_clinicalfair.html)
 [![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/clinicalfair)](https://CRAN.R-project.org/package=clinicalfair)
 [![R-CMD-check](https://github.com/CuiweiG/clinicalfair/actions/workflows/R-CMD-check.yml/badge.svg)](https://github.com/CuiweiG/clinicalfair/actions/workflows/R-CMD-check.yml)
 [![DOI](https://img.shields.io/badge/DOI-10.32614%2FCRAN.package.clinicalfair-blue.svg)](https://doi.org/10.32614/CRAN.package.clinicalfair)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+<!-- badges: end -->
 
+*Algorithmic Fairness Assessment for Clinical Prediction Models*
+
+A model can rank records equally well in two groups and still make
+errors at very different rates in each. In `compas_sim`, the simulated
+data set that ships with the package, the AUC is 0.90 and 0.89 in the
+two groups, yet at the common threshold of 0.5 the false positive rate
+is 0.28 in the group Black and 0.07 in the group White (Figure 1).
+`clinicalfair` measures such gaps and can search for group thresholds
+that narrow them.
+
+<div align="center">
+<img src="man/figures/fig1_fairness_audit.png" width="100%" alt="Gaps in selection rate, TPR and FPR between the groups before and after the threshold search, and ROC curves by group with their operating points"/>
 </div>
 
----
+> **Figure 1 | Threshold search on the simulated data set
+> `compas_sim`.** (**a**) Selection rate, TPR and FPR of each
+> group at the common threshold of 0.5 (top) and at the group
+> thresholds that `threshold_optimize()` chose for the
+> equalized-odds objective, 0.58 for the group Black and 0.42
+> for the group White (bottom); the number at the right is the
+> gap between the groups. The TPR moves from 0.90 and 0.57 to
+> 0.78 and 0.80, the FPR from 0.28 and 0.07 to 0.17 and 0.18,
+> and the overall accuracy from 0.794 to 0.808. The values
+> after the search are in-sample: the thresholds were chosen
+> and evaluated on the same records. (**b**) ROC curves by
+> group, with the operating point of each group at the
+> threshold of 0.5 (open circle) and at its group threshold
+> (filled circle); a new threshold moves a group along its own
+> curve. The AUC is 0.90 in the group Black and 0.89 in the
+> group White. The figure is drawn by
+> `inst/scripts/gen_figures.R` in the GitHub repository; the
+> script is not part of the installed package.
 
 ## Overview
 
@@ -44,28 +71,6 @@ observed outcomes and the group labels, not the model itself.
   [0.8, 1.25]; for selection rate this applies the four-fifths rule
   only when the reference group has the highest rate, as it does by
   default
-
----
-
-<div align="center">
-<img src="man/figures/fig1_fairness_audit.png" width="700" alt="Selection rate, TPR and FPR by group before and after the threshold search, and ROC curves by group"/>
-</div>
-
-> **Figure 1 | Threshold search on the simulated data set
-> `compas_sim`.** (**a**) Selection rate, TPR and FPR by
-> group at the common threshold of 0.5 (before) and at the
-> group thresholds that `threshold_optimize()` chose for the
-> equalized-odds objective, 0.58 for the group Black and 0.42
-> for the group White (after). The TPR moves from 0.90 and
-> 0.57 to 0.78 and 0.80, the FPR from 0.28 and 0.07 to 0.17
-> and 0.18, and the overall accuracy from 0.794 to 0.808. The
-> two columns have their own horizontal scales. The values
-> after the search are in-sample: the thresholds were chosen
-> and evaluated on the same records. (**b**) ROC curves by
-> group; the AUC is 0.90 in the group Black and 0.89 in the
-> group White. The figure is drawn by
-> `inst/scripts/gen_figures.R` in the GitHub repository; the
-> script is not part of the installed package.
 
 ---
 
@@ -143,14 +148,14 @@ Open it with `vignette("low-birth-weight", package = "clinicalfair")`.
 ---
 
 <div align="center">
-<img src="man/figures/fig2_calibration.png" width="480" alt="Calibration curves by group"/>
+<img src="man/figures/fig2_calibration.png" width="540" alt="Calibration curves by group with 95% Wilson intervals"/>
 </div>
 
 > **Figure 2 | Calibration curves by group in `compas_sim`.**
 > Each point is one of ten equal-width bins of predicted
 > probability, placed at the mean prediction of its records
-> and the share of them with the outcome; the point size
-> grows with the number of records in the bin, and bins with
+> and the share of them with the outcome; the vertical lines
+> are 95% Wilson intervals for that share, and bins with
 > fewer than two records are left out. Deviation from the dashed
 > diagonal indicates miscalibration. At the same predicted
 > probability the outcome is less frequent in the group
