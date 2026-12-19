@@ -1,6 +1,9 @@
 # Plot ROC curves by group
 
-Plot ROC curves by group
+Draws the empirical ROC curve of every group: the records of a group are
+cut at each of its distinct predicted values, from the highest down, and
+the false and true positive rates at those cuts are joined in that
+order, starting at (0, 0).
 
 ## Usage
 
@@ -19,6 +22,26 @@ plot_roc(data)
 ## Value
 
 A ggplot object.
+
+## Details
+
+A group whose records all have the same outcome has no ROC curve. It is
+left out with a warning, and if no group has both outcomes, `plot_roc()`
+stops with an error.
+
+The curve has one point per distinct predicted value in the group, after
+the starting point (0, 0), and no point between two of them. Records
+that share a predicted value are therefore cut together: a value held by
+records of both outcomes gives a segment that rises and moves right at
+once, which is the straight line between the two cuts rather than a
+step. The area under the curve read off by the trapezoid rule is then
+the AUC that
+[`fairness_metrics()`](https://cuiweig.github.io/clinicalfair/reference/fairness_metrics.md)
+reports, which counts a tied pair as one half.
+
+The points are computed from one ordering of the predicted values and
+the cumulative counts of positive and negative records, so the cost is
+that of a sort.
 
 ## Examples
 

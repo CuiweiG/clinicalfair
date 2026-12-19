@@ -5,7 +5,12 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Algorithmic fairness assessment with clinicalfair • clinicalfair</title>
-<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="icon" sizes="any" href="../favicon.ico">
+<link rel="manifest" href="../site.webmanifest">
+<script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
@@ -15,11 +20,11 @@
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+    <nav class="navbar navbar-expand-lg fixed-top " aria-label="Site navigation"><div class="container">
 
     <a class="navbar-brand me-2" href="../index.html">clinicalfair</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +38,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/introduction.html">Algorithmic fairness assessment with clinicalfair</a></li>
+    <li><a class="dropdown-item" href="../articles/low-birth-weight.html">A worked example: low birth weight</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -42,6 +48,14 @@
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
 </form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/CuiweiG/clinicalfair/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-lightswitch" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true" aria-label="Light switch"><span class="fa fa-sun"></span></button>
+  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdown-lightswitch">
+<li><button class="dropdown-item" data-bs-theme-value="light"><span class="fa fa-sun"></span> Light</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="dark"><span class="fa fa-moon"></span> Dark</button></li>
+    <li><button class="dropdown-item" data-bs-theme-value="auto"><span class="fa fa-adjust"></span> Auto</button></li>
+  </ul>
+</li>
       </ul>
 </div>
 
@@ -54,8 +68,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Algorithmic fairness assessment with clinicalfair</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Algorithmic fairness assessment with clinicalfair</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/CuiweiG/clinicalfair/blob/main/vignettes/introduction.Rmd" class="external-link"><code>vignettes/introduction.Rmd</code></a></small>
@@ -68,11 +81,14 @@
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
 <p>clinicalfair evaluates algorithmic fairness of clinical prediction
-models across demographic subgroups. It is motivated by regulatory
-expectations for transparency in clinical AI evaluation.</p>
+models across demographic subgroups. From the predicted probabilities,
+the observed outcomes and the group labels it computes classification,
+discrimination and calibration metrics for each group, compares each
+group with a reference group, and searches for group-specific decision
+thresholds.</p>
 </div>
 <div class="section level2">
-<h2 id="example-compas-recidivism-prediction">Example: COMPAS recidivism prediction<a class="anchor" aria-label="anchor" href="#example-compas-recidivism-prediction"></a>
+<h2 id="example-simulated-recidivism-scores">Example: simulated recidivism scores<a class="anchor" aria-label="anchor" href="#example-simulated-recidivism-scores"></a>
 </h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CuiweiG/clinicalfair" class="external-link">clinicalfair</a></span><span class="op">)</span></span>
@@ -98,6 +114,11 @@ expectations for transparency in clinical AI evaluation.</p>
 <span><span class="co">#&gt; n = 1000 | prevalence = 0.457</span></span>
 <span><span class="co">#&gt; Groups: <span style="color: #0000BB;">"Black, White"</span></span></span>
 <span><span class="co">#&gt; Reference: <span style="color: #0000BB;">"Black"</span> | Threshold: 0.5</span></span></code></pre></div>
+<p>Predictions must lie between 0 and 1, and labels must be coded 0 and
+1 with 1 the event. A factor or character vector is read by its values:
+<code>factor(c("0", "1"))</code> is accepted, while
+<code>c("no", "yes")</code> is an error and has to be converted
+first.</p>
 </div>
 <div class="section level2">
 <h2 id="compute-fairness-metrics">Compute fairness metrics<a class="anchor" aria-label="anchor" href="#compute-fairness-metrics"></a>
@@ -107,23 +128,30 @@ expectations for transparency in clinical AI evaluation.</p>
 <span><span class="va">fm</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Fairness metrics (reference: Black)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 14 × 5</span></span></span>
-<span><span class="co">#&gt;    group metric          value ratio difference</span></span>
-<span><span class="co">#&gt;  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Black selection_rate 0.571  1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Black tpr            0.902  1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Black fpr            0.276  1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Black ppv            0.744  1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Black accuracy       0.808  1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Black brier          0.152  1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Black auc            0.901  1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> White selection_rate 0.291  0.510   -<span style="color: #BB0000;">0.280</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> White tpr            0.573  0.635   -<span style="color: #BB0000;">0.329</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> White fpr            0.072<span style="text-decoration: underline;">4</span> 0.262   -<span style="color: #BB0000;">0.204</span>  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> White ppv            0.860  1.16     0.116  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> White accuracy       0.773  0.957   -<span style="color: #BB0000;">0.034</span><span style="color: #BB0000; text-decoration: underline;">6</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> White brier          0.156  1.03     0.003<span style="text-decoration: underline;">81</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> White auc            0.887  0.984   -<span style="color: #BB0000;">0.014</span><span style="color: #BB0000; text-decoration: underline;">8</span></span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 14 × 8</span></span></span>
+<span><span class="co">#&gt;    group metric          value ratio difference     n status reason</span></span>
+<span><span class="co">#&gt;  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Black selection_rate 0.571  1        0         608 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Black tpr            0.902  1        0         286 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Black fpr            0.276  1        0         322 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Black ppv            0.744  1        0         347 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Black accuracy       0.808  1        0         608 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Black brier          0.152  1        0         608 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Black auc            0.901  1        0         286 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> White selection_rate 0.291  0.510   -<span style="color: #BB0000;">0.280</span>     392 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> White tpr            0.573  0.635   -<span style="color: #BB0000;">0.329</span>     171 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> White fpr            0.072<span style="text-decoration: underline;">4</span> 0.262   -<span style="color: #BB0000;">0.204</span>     221 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> White ppv            0.860  1.16     0.116     114 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> White accuracy       0.773  0.957   -<span style="color: #BB0000;">0.034</span><span style="color: #BB0000; text-decoration: underline;">6</span>    392 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> White brier          0.156  1.03     0.003<span style="text-decoration: underline;">81</span>   392 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> White auc            0.887  0.984   -<span style="color: #BB0000;">0.014</span><span style="color: #BB0000; text-decoration: underline;">8</span>    171 ok     <span style="color: #BB0000;">NA</span></span></span></code></pre></div>
+<p><code>n</code> is the number of records behind each value: the group
+size, or the number of positives, negatives or positive predictions in
+the group, depending on the metric. When it is zero, as for the TPR of a
+group with no positive record, the value is <code>NA</code> with
+<code>status = "not_estimable"</code>. It is never reported as zero, and
+<code><a href="../reference/fairness_report.html">fairness_report()</a></code> lists the comparison under
+<code>$not_assessed</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="generate-fairness-report">Generate fairness report<a class="anchor" aria-label="anchor" href="#generate-fairness-report"></a>
@@ -140,8 +168,11 @@ expectations for transparency in clinical AI evaluation.</p>
 <span><span class="co">#&gt; White / tpr: ratio = 0.635</span></span>
 <span><span class="co">#&gt; White / fpr: ratio = 0.262</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; 3 metric(s) violate the four-fifths rule (ratio outside [0.8, 1.25]). Consider</span></span>
-<span><span class="co">#&gt; threshold adjustment or model recalibration.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 selection-rate ratio to the reference group is below 0.8. 2 ratios of other</span></span>
+<span><span class="co">#&gt; metrics to the reference group are outside the [0.8, 1.25] band. Rates at the</span></span>
+<span><span class="co">#&gt; decision threshold (selection rate, TPR and FPR) change with the threshold:</span></span>
+<span><span class="co">#&gt; threshold_optimize() searches a threshold for each group, and</span></span>
+<span><span class="co">#&gt; calibration_metrics() shows whether a group needs recalibration instead.</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="visualize-disparities">Visualize disparities<a class="anchor" aria-label="anchor" href="#visualize-disparities"></a>
@@ -168,7 +199,16 @@ expectations for transparency in clinical AI evaluation.</p>
 <span><span class="co">#&gt; Black: threshold = 0.58</span></span>
 <span><span class="co">#&gt; White: threshold = 0.42</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Accuracy: 0.794 -&gt; 0.808</span></span></code></pre></div>
+<span><span class="co">#&gt; Accuracy: 0.794 -&gt; 0.808</span></span>
+<span><span class="va">mit</span><span class="op">$</span><span class="va">status</span></span>
+<span><span class="co">#&gt; [1] "optimized"</span></span></code></pre></div>
+<p><code>status</code> is <code>"optimized"</code> when the thresholds
+meet <code>min_accuracy</code>, <code>"reverted"</code> when only the
+thresholds the object carries do, and <code>"below_min_accuracy"</code>
+when neither does; no thresholds are returned in the last case, although
+others that were not tried might do. The accuracy shown is computed on
+the records used to choose the thresholds, so check the thresholds on
+separate data before use.</p>
 </div>
 <div class="section level2">
 <h2 id="intersectional-analysis">Intersectional analysis<a class="anchor" aria-label="anchor" href="#intersectional-analysis"></a>
@@ -184,19 +224,19 @@ expectations for transparency in clinical AI evaluation.</p>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; ── Fairness metrics (reference: Black x Young)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 28 × 5</span></span></span>
-<span><span class="co">#&gt;    group         metric         value ratio difference</span></span>
-<span><span class="co">#&gt;  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Black x Old   selection_rate 0.565 0.980   -<span style="color: #BB0000;">0.011</span><span style="color: #BB0000; text-decoration: underline;">7</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Black x Old   tpr            0.905 1.01     0.006<span style="text-decoration: underline;">85</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Black x Old   fpr            0.25  0.827   -<span style="color: #BB0000;">0.052</span><span style="color: #BB0000; text-decoration: underline;">5</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Black x Old   ppv            0.770 1.07     0.053<span style="text-decoration: underline;">4</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Black x Old   accuracy       0.825 1.04     0.034<span style="text-decoration: underline;">7</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Black x Old   brier          0.141 0.870   -<span style="color: #BB0000;">0.021</span><span style="color: #BB0000; text-decoration: underline;">0</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Black x Old   auc            0.922 1.05     0.043<span style="text-decoration: underline;">1</span> </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Black x Young selection_rate 0.577 1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Black x Young tpr            0.899 1        0      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Black x Young fpr            0.302 1        0      </span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 28 × 8</span></span></span>
+<span><span class="co">#&gt;    group         metric         value ratio difference     n status reason</span></span>
+<span><span class="co">#&gt;  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> Black x Old   selection_rate 0.565 0.980   -<span style="color: #BB0000;">0.011</span><span style="color: #BB0000; text-decoration: underline;">7</span>    308 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> Black x Old   tpr            0.905 1.01     0.006<span style="text-decoration: underline;">85</span>   148 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Black x Old   fpr            0.25  0.827   -<span style="color: #BB0000;">0.052</span><span style="color: #BB0000; text-decoration: underline;">5</span>    160 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Black x Old   ppv            0.770 1.07     0.053<span style="text-decoration: underline;">4</span>    174 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Black x Old   accuracy       0.825 1.04     0.034<span style="text-decoration: underline;">7</span>    308 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Black x Old   brier          0.141 0.870   -<span style="color: #BB0000;">0.021</span><span style="color: #BB0000; text-decoration: underline;">0</span>    308 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Black x Old   auc            0.922 1.05     0.043<span style="text-decoration: underline;">1</span>    148 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Black x Young selection_rate 0.577 1        0         300 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Black x Young tpr            0.899 1        0         138 ok     <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Black x Young fpr            0.302 1        0         162 ok     <span style="color: #BB0000;">NA</span>    </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 18 more rows</span></span></span></code></pre></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

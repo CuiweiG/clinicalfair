@@ -1,12 +1,13 @@
 # Plot fairness metrics disparity
 
-Plot fairness metrics disparity
+Draws each group's value of every metric as a bar, one panel per metric,
+with the reference group named in the caption.
 
 ## Usage
 
 ``` r
 # S3 method for class 'fairness_metrics'
-autoplot(object, type = c("disparity", "roc", "calibration"), ...)
+autoplot(object, type = "disparity", ...)
 ```
 
 ## Arguments
@@ -17,7 +18,16 @@ autoplot(object, type = c("disparity", "roc", "calibration"), ...)
 
 - type:
 
-  Plot type: `"disparity"` (default), `"roc"`, or `"calibration"`.
+  Plot type. `"disparity"` is the default and the only type this method
+  draws. A `fairness_metrics` object holds the metric values and not the
+  records, so ROC and calibration curves cannot be drawn from it:
+  `"roc"` and `"calibration"` are an error that points to
+  [`plot_roc()`](https://cuiweig.github.io/clinicalfair/reference/plot_roc.md)
+  and
+  [`plot_calibration()`](https://cuiweig.github.io/clinicalfair/reference/plot_calibration.md),
+  which take the
+  [fairness_data](https://cuiweig.github.io/clinicalfair/reference/fairness_data.md)
+  object.
 
 - ...:
 
@@ -26,6 +36,12 @@ autoplot(object, type = c("disparity", "roc", "calibration"), ...)
 ## Value
 
 A ggplot object.
+
+## Details
+
+The bars show the `value` column. Ratios, differences and intervals are
+not drawn. Values that are not estimable have no bar and are counted in
+the caption.
 
 ## Examples
 

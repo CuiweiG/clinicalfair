@@ -6,7 +6,13 @@ within each protected group.
 ## Usage
 
 ``` r
-plot_calibration(data, n_bins = 10L)
+plot_calibration(
+  data,
+  n_bins = 10L,
+  binning = c("equal_width", "quantile"),
+  ci = FALSE,
+  ci_level = 0.95
+)
 ```
 
 ## Arguments
@@ -21,9 +27,61 @@ plot_calibration(data, n_bins = 10L)
 
   Number of calibration bins. Default 10.
 
+- binning:
+
+  How the bins are cut. `"equal_width"` (default) cuts \\\[0, 1\]\\ into
+  `n_bins` bins of equal width, whatever the number of records in each.
+  `"quantile"` cuts each group at the quantiles of its own predicted
+  probabilities, at the equally spaced probabilities
+  `0, 1 / n_bins, ..., 1`, so that the bins hold about the same number
+  of records. The quantiles are those of type 7, the default of
+  [`stats::quantile()`](https://rdrr.io/r/stats/quantile.html). Either
+  way a bin includes its upper limit, and the lowest bin its lower limit
+  too.
+
+- ci:
+
+  Logical; if `TRUE`, draw a Wilson score interval for the observed
+  share in every bin. Default `FALSE`.
+
+- ci_level:
+
+  Confidence level of those intervals. Default 0.95. Used only when
+  `ci = TRUE`.
+
 ## Value
 
-A ggplot object.
+A ggplot object. Its data has one row per bin drawn, with the columns
+`group`, `bin_mid` (the mean predicted probability in the bin),
+`observed_rate`, `n`, and, with `ci = TRUE`, `rate_lower` and
+`rate_upper`.
+
+## Details
+
+A bin with fewer than two records is not drawn, and a message names each
+group that loses records in this way, with their number. Quantile bins
+hold fewer than two records once `n_bins` is above about half the size
+of a group. With equal-width bins the number of records per bin follows
+the distribution of the predicted probabilities, so bins in a sparsely
+covered part of the scale rest on few records. With quantile bins the
+counts are about equal and the bins are narrow where records are dense;
+records that share a predicted probability fall in one bin, so tied
+predictions leave fewer bins than `n_bins`, down to a single bin for a
+group whose predictions are all equal.
+
+The observed share in a bin is a proportion of the records that fall in
+it, so it moves a long way on a handful of events. A small group leaves
+few records per bin whichever rule is used, and its curve is noisy as a
+result; `ci = TRUE` shows how much. The Wilson interval is computed from
+the count of events and the count of records in the bin, so it covers
+the sampling error within that bin and not the choice of bins.
+
+## References
+
+Wilson EB (1927). Probable inference, the law of succession, and
+statistical inference. *Journal of the American Statistical
+Association*, 22(158):209–212.
+[doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953)
 
 ## Examples
 
@@ -33,6 +91,10 @@ data(compas_sim)
 fd <- fairness_data(compas_sim$risk_score, compas_sim$recidivism,
                     compas_sim$race)
 plot_calibration(fd)
+
+
+# Bins of equal count, with an interval for each observed share
+plot_calibration(fd, n_bins = 5, binning = "quantile", ci = TRUE)
 
 # }
 ```

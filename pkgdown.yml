@@ -3,7 +3,8 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   introduction: introduction.html
-last_built: 2026-11-26T14:37Z
+  low-birth-weight: low-birth-weight.html
+last_built: 2026-12-19T03:00Z
 urls:
   reference: https://cuiweig.github.io/clinicalfair/reference
   article: https://cuiweig.github.io/clinicalfair/articles
