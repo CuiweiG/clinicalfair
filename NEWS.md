@@ -1,5 +1,7 @@
 # clinicalfair 0.2.0
 
+* Released on CRAN on 19 December 2026.
+
 ## Input checks
 
 * `fairness_data()` accepted predictions outside [0, 1] and infinite
@@ -404,7 +406,8 @@
 
 # clinicalfair 0.1.0
 
-* First release on CRAN.
+* Released on CRAN on 2 April 2026.
+* Initial release.
 * `fairness_data()`: Bundle predictions, labels, protected attributes.
 * `fairness_metrics()`: Group-wise fairness metrics (selection rate,
   TPR, FPR, PPV, accuracy, AUC, Brier) with optional bootstrap CIs.
