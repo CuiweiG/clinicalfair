@@ -2,6 +2,8 @@
 
 ## clinicalfair 0.2.0
 
+CRAN release: 2026-12-19
+
 ### Input checks
 
 - [`fairness_data()`](https://cuiweig.github.io/clinicalfair/reference/fairness_data.md)
