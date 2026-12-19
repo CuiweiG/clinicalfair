@@ -4,6 +4,8 @@
 
 CRAN release: 2026-12-19
 
+- Released on CRAN on 19 December 2026.
+
 ### Input checks
 
 - [`fairness_data()`](https://cuiweig.github.io/clinicalfair/reference/fairness_data.md)
@@ -469,7 +471,8 @@ CRAN release: 2026-12-19
 
 CRAN release: 2026-04-02
 
-- First release on CRAN.
+- Released on CRAN on 2 April 2026.
+- Initial release.
 - [`fairness_data()`](https://cuiweig.github.io/clinicalfair/reference/fairness_data.md):
   Bundle predictions, labels, protected attributes.
 - [`fairness_metrics()`](https://cuiweig.github.io/clinicalfair/reference/fairness_metrics.md):
